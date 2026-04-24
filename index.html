@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Kost & Kedai Kirana | Live, Work & Chill</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #3E4E3F;      /* deep earthy green */
+      --secondary: #D4A373;    /* warm terracotta/sand */
+      --accent: #E76F51;       /* burnt orange for CTAs */
+      --light-bg: #F9F7F3;     /* creamy off-white */
+      --card-bg: #FFFFFF;
+      --text-dark: #2C2C2C;
+      --text-soft: #5A5A5A;
+      --shadow-sm: 0 10px 30px -10px rgba(0,0,0,0.05);
+      --shadow-md: 0 20px 40px -12px rgba(0,0,0,0.08);
+      --shadow-hover: 0 30px 50px -15px rgba(62,78,63,0.15);
+      --border-radius: 28px;
+      --border-radius-sm: 18px;
+      --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scaleIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .scale-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger children */
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .stagger.visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger.visible > *:nth-child(1) { transition-delay: 0.05s; }
+    .stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+    .stagger.visible > *:nth-child(3) { transition-delay: 0.15s; }
+    .stagger.visible > *:nth-child(4) { transition-delay: 0.2s; }
+    .stagger.visible > *:nth-child(5) { transition-delay: 0.25s; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: var(--transition);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: -0.01em;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 12px 25px -8px rgba(231,111,81,0.4);
+    }
+
+    .btn-primary:hover {
+      background: #D65A3F;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -8px rgba(231,111,81,0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+    }
+
+    .btn-light:hover {
+      background: var(--light-bg);
+      transform: translateY(-3px);
+    }
+
+    /* Nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: 90vh;
+      padding: 40px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .hero-content h1 i {
+      color: var(--secondary);
+      font-style: normal;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      color: var(--text-soft);
+      margin-bottom: 32px;
+      max-width: 90%;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image-group {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1/1.1;
+    }
+
+    .img-placeholder {
+      background: linear-gradient(145deg, #EAE1D6, #DCCFC2);
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      width: 100%;
+      height: 100%;
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 4rem;
+      animation: float 6s infinite ease-in-out;
+      transition: var(--transition);
+      border: 6px solid rgba(255,255,255,0.5);
+      backdrop-filter: blur(2px);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      box-shadow: var(--shadow-md);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.8s 0.4s both;
+    }
+
+    /* Section general */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      font-size: 1.2rem;
+      color: var(--text-soft);
+      margin-bottom: 48px;
+      max-width: 700px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      padding: 32px 24px;
+      border-radius: var(--border-radius-sm);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--secondary);
+    }
+
+    .feature-icon {
+      font-size: 2.4rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .benefit-table {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .benefit-item {
+      display: flex;
+      gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .benefit-item:last-child {
+      border-bottom: none;
+    }
+
+    .benefit-icon {
+      font-size: 1.8rem;
+      color: var(--secondary);
+    }
+
+    .testimonial-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 36px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .testimonial:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .testimonial i.fa-quote-left {
+      color: var(--secondary);
+      font-size: 2rem;
+      opacity: 0.5;
+      margin-bottom: 16px;
+    }
+
+    .testimonial p {
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .cta-section {
+      background: var(--primary);
+      color: white;
+      border-radius: var(--border-radius);
+      padding: 60px 40px;
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .cta-section h2 {
+      color: white;
+      font-size: 2.8rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      color: var(--text-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .two-col {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+      .hero-content p {
+        max-width: 100%;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+      .testimonial-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+      .btn {
+        padding: 12px 20px;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+    }
+
+    /* Pre-animation hidden handled by JS class */
+    .hidden-init {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+ <!-- Navbar -->
+<nav class="navbar fade-up visible">
+  <div class="logo" style="display: flex; align-items: center; gap: 8px;">
+    <i class="fas fa-home" style="color: var(--accent); font-size: 1.5rem;"></i>
+    <span>KOST<span style="color: var(--accent);">&</span>KEDAI KIRANA</span>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content fade-up visible">
+      <h1>Lebih dari Sekadar Kost. <i>Ini Rumah yang Ada Kafenya Sendiri.</i> ☕🛏️</h1>
+      <p>Hunian tenang untuk istirahat maksimal, langsung terhubung dengan cafe cozy di lantai 1. Buat kamu para mahasiswa dan young professional yang pengen <strong>Live, Work, & Chill</strong> tanpa harus keluar pagar.</p>
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 300px;">
+  <a href="https://wa.me//6289694253273" class="btn btn-primary" style="text-align: center;"><i class="fas fa-bed"></i> Booking Kamar Sekarang</a>
+</div>
+    </div>
+    <div class="hero-image-group" style="width: 100%; max-width: 400px; margin: 0 auto;">
+  <img src="./assets/images/interior.png" alt="Kost Kirana" style="width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%; box-shadow: var(--shadow-hover); border: 6px solid rgba(255,255,255,0.5); animation: float 6s infinite ease-in-out;">
+  <div class="hero-badge">
+    <i class="fas fa-wifi" style="color: var(--accent);"></i> 
+    <span>WiFi 100Mbps · AC · 24/7</span>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- Introduction / Value Proposition -->
+<section>
+  <div class="container two-col">
+    <div class="fade-up">
+      <span style="background: var(--secondary); color: white; padding: 6px 16px; border-radius: 40px; font-weight: 500; font-size:0.9rem;">✨ Konsep Unik</span>
+      <h2 class="section-title" style="margin-top: 20px;">Antara Kamar Nyaman dan Aroma Kopi, Cuma Sejauh Anak Tangga.</h2>
+      <p style="font-size: 1.2rem; margin-bottom: 20px;">Kami paham, pulang kuliah atau habis lembur itu maunya <em>healing</em>. Tapi kalau laper atau bosan, harus keluar naik motor lagi, ribet kan? Di <strong>Kost & Kedai Kirana</strong>, kami merancang ulang cara kamu tinggal.</p>
+      <div style="display: flex; gap: 16px; margin-top: 24px;">
+        <div><i class="fas fa-arrow-up" style="color: var(--accent);"></i> <strong>Ke Atas:</strong> Kamar privat super nyaman.</div>
+        <div><i class="fas fa-arrow-down" style="color: var(--accent);"></i> <strong>Ke Bawah:</strong> Kedai kopi estetik.</div>
+      </div>
+    </div>
+    <div class="scale-in" style="display: flex; gap: 16px; justify-content: center;">
+  <!-- Gambar Kamar -->
+  <div style="background: white; padding: 12px 12px 0; border-radius: 40px; box-shadow: var(--shadow-md);">
+    <div style="width: 200px; height: 260px; border-radius: 30px; overflow: hidden;">
+      <img src="https://i.imgur.com/iQOETQ0.jpeg" alt="Kamar Kost" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    <p style="text-align: center; padding: 16px; font-weight: 600;">Kamar Eksklusif</p>
+  </div>
+  
+  <!-- Gambar Kedai -->
+  <div style="background: white; padding: 12px 12px 0; border-radius: 40px; box-shadow: var(--shadow-md); margin-top: 40px;">
+    <div style="width: 200px; height: 260px; border-radius: 30px; overflow: hidden;">
+      <img src="./assets/images/interior.png" alt="Kedai Kirana" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    <p style="text-align: center; padding: 16px; font-weight: 600;">Kedai Kirana</p>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- The Kost Features -->
+<section style="background: white; margin: 40px 0; border-radius: 60px 60px 0 0; padding: 80px 0;">
+  <div class="container">
+    <div class="fade-up">
+      <h2 class="section-title">🛏️ Kamar yang Dirancang untuk Kenyamanan Sempurna.</h2>
+      <p class="section-sub">Lebih dari sekadar kamar — ini adalah ruang privat untuk istirahat, fokus, dan recharge..</p>
+    </div>
+    <div class="feature-grid stagger">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+        <h3>WiFi Super Ngebut</h3>
+        <p>Upload tugas? Skripsi tinggal selangkah? Tenang, nggak bakal putus di tengah jalan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-wind"></i></div>
+        <h3>Full AC & Kamar Mandi Dalam</h3>
+        <p>Privasi total. Dinginnya pas, nggak perlu antre kamar mandi pagi-pagi.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bed"></i></div>
+        <h3>Ranjang Premium</h3>
+        <p>Kasurnya empuk bikin mimpi indah, mejanya lebar bikin skripsi lancar.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Keamanan 24 Jam</h3>
+        <p>Pulang malam pun hati tenang. Akses terbatas hanya untuk penghuni.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
+        <h3>Laundry & Dapur Bersama</h3>
+        <p>Praktis buat anak kos yang super sibuk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The Kedai Experience -->
+<<!-- The Kedai Experience -->
+<section>
+  <div class="container two-col">
+    <div class="scale-in" style="order:2;">
+      <div style="background: var(--primary); padding: 30px; border-radius: 40px; color: white; box-shadow: var(--shadow-hover);">
+        <i class="fas fa-music" style="font-size: 2rem; opacity: 0.7;"></i>
+        <h3 style="font-size: 2rem; margin: 20px 0; color: white;">☕ Markas Nugas & Safe Space-mu.</h3>
+        <ul style="list-style: none;">
+          <li style="margin-bottom: 16px;"><i class="fas fa-volume-low"></i> Playlist santai, volume pas buat deep work.</li>
+          <li style="margin-bottom: 16px;"><i class="fas fa-coffee"></i> minuman mulai dari 5rb-an, menu berat ngenyangin.</li>
+          <li style="margin-bottom: 16px;"><i class="fas fa-plug"></i> Power outlet di mana-mana, gratis.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fade-up">
+      <span style="background: var(--secondary); color: white; padding: 6px 16px; border-radius: 40px;">☕ Kedai Kirana</span>
+      <h2 class="section-title">Kedai Bawah Kost, Suasana Cozy, Harga Ramah Kantong.</h2>
+      <p>Lupakan cafe berisik atau meja sempit. Kedai Kirana adalah perpanjangan tangan dari kenyamanan kamar kamu.</p>
+      
+      <!-- MENU PREVIEW GRID (PROFESIONAL) -->
+      <div style="margin-top: 30px;">
+        <h4 style="margin-bottom: 16px; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-utensils" style="color: var(--accent);"></i> Preview Menu Kami
+        </h4>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <!-- Menu Item 1 -->
+          <div style="text-align: center; cursor: pointer;" onclick="openMenuModal(0)">
+            <img src="./assets/images/baksoaci.jpg" alt="Menu Makanan" style="width: 100px; height: 140px; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow-sm); transition: transform 0.3s ease; border: 2px solid white;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <p style="margin-top: 8px; font-weight: 500; font-size: 0.9rem;">Makanan</p>
+          </div>
+          <!-- Menu Item 2 -->
+          <div style="text-align: center; cursor: pointer;" onclick="openMenuModal(1)">
+            <img src="./assets/images/indomi.jpg" alt="Menu Minuman" style="width: 100px; height: 140px; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow-sm); transition: transform 0.3s ease; border: 2px solid white;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <p style="margin-top: 8px; font-weight: 500; font-size: 0.9rem;">Minuman</p>
+          </div>
+          <!-- Menu Item 3 -->
+          <div style="text-align: center; cursor: pointer;" onclick="openMenuModal(2)">
+            <img src="./assets/images/mixplatter.jpg" alt="Menu Snack" style="width: 100px; height: 140px; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow-sm); transition: transform 0.3s ease; border: 2px solid white;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <p style="margin-top: 8px; font-weight: 500; font-size: 0.9rem;">Snack</p>
+          </div>
+        </div>
+        <p style="margin-top: 16px; font-size: 0.85rem; opacity: 0.7; display: flex; align-items: center; gap: 4px;">
+          <i class="fas fa-hand-pointer"></i> Klik gambar untuk lihat menu lengkap
+        </p>
+      </div>
+      
+      <!-- Tombol CTA Tetep Ada -->
+      <div style="margin-top: 24px;">
+        <a href="#" onclick="openMenuModal(); return false;" class="btn btn-primary">
+          <i class="fas fa-book-open"></i> Lihat Semua Menu
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<!-- Benefits Section - VERSION FIX -->
+<section style="background: var(--light-bg); padding: 60px 0;">
+  <div class="container">
+    <div class="fade-up">
+      <h2 class="section-title">✨ Kenapa Harus Kost & Kedai Kirana?</h2>
+      <p class="section-sub">Karena hidup itu harus praktis.</p>
+    </div>
+    
+    <!-- FIX: Ganti Div biasa jadi Grid Card biar gak ancur -->
+    <div class="feature-grid stagger" style="margin-top: 20px;">
+      
+      <!-- Card 1 -->
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-tag"></i></div>
+        <h3>affordable comfort</h3>
+        <p>Nikmati suasana premium dengan harga yang tetap bersahabat untuk keseharianmu..</p>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bell-concierge"></i></div>
+        <h3>Effortless Living</h3>
+        <p>Semua yang kamu butuhkan ada di dekatmu — tinggal, kerja, dan bersantai tanpa ribet</p>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-users"></i></div>
+        <h3>Jadi Tuan Rumah</h3>
+        <p>Bawa teman nongkrong di Kedai Kirana. Tempatnya kece, kamu nggak perlu keluar biaya transport.</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Social Proof / Testimonial -->
+<section>
+  <div class="container">
+    <div class="fade-up">
+      <h2 class="section-title">Apa Kata Mereka yang Sudah #DiKiranaAja?</h2>
+    </div>
+    <div class="testimonial-cards stagger">
+      <div class="testimonial">
+        <i class="fas fa-quote-left"></i>
+        <p>"Awalnya cari kost yang deket kampus, tapi berujung nemu basecamp skripsi terbaik. Kalau lagi stuck, tinggal turun ke kedai ganti suasana, eh langsung dapet ide. Kopinya enak, nggak bikin kantong bolong. Lulus ini berkat Kirana sih!"</p>
+        <div class="testimonial-author">
+          <div class="avatar">R</div>
+          <div><strong>Raka</strong><br>Mahasiswa Tingkat Akhir UI</div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <i class="fas fa-quote-left"></i>
+        <p>"Gue kerja remote, butuh suasana yang nggak monoton. Kost Kirana ini solusi banget. Pagi kerja dari kamar yang hening, siangnya WFC (Work From Cafe) di bawah. Temen-temen klien gue aja sampai nanya, 'Lo kerja di co-working space ya?' Padahal ini cuma kedai bawah kost!"</p>
+        <div class="testimonial-author">
+          <div class="avatar">S</div>
+          <div><strong>Sinta</strong><br>Digital Marketer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<div class="container">
+  <div class="cta-section fade-up">
+    <h2>Siap Merasakan Sensasi "Naik Turun Tangga Kebahagiaan"? 🏡☕</h2>
+    <p style="font-size: 1.3rem; margin: 24px 0; opacity: 0.9;">Kamar terbatas, dan tempat favorit di Kedai Kirana selalu penuh saat jam pulang kerja.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me//6289694253273" class="btn btn-light" style="padding: 16px 40px;"><i class="fas fa-bed"></i> Booking Kamar Kost</a>
+      <a href="./assets/images/kostkirana.jpg" target="_blank" class="btn btn-outline" style="background: transparent; border-color: white; color: white; padding: 16px 40px;">
+  <i class="fas fa-door-open"></i> Lihat Kamar
+</a>
+</div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+    <div>
+      <div class="logo" style="font-size: 1.5rem;">KOST&KEDAI KIRANA</div>
+      <p style="margin-top: 8px;">📍  Jl. Dawung, Kedungpane, Kec. Mijen, Kota Semarang</p>
+    </div>
+    <div>
+      <p>📞 WA: 0896-9425-3273<br>📷 IG: @kostkedai.kirana</p>
+      <p style="margin-top: 12px; opacity: 0.6;">"Nyaman buat tinggal, asik buat nongkrong."</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll Animation Script -->
+<script>
+  (function() {
+    // Make elements visible that are already in view on load
+    const animatedElements = document.querySelectorAll('.fade-up, .scale-in, .stagger');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
+
+    animatedElements.forEach(el => {
+      // Exclude elements that are already visible (like hero)
+      if (!el.classList.contains('visible')) {
+        observer.observe(el);
+      } else {
+        // already visible, but ensure stagger children are visible too if parent visible
+        if (el.classList.contains('stagger') && el.classList.contains('visible')) {
+          const children = el.children;
+          for (let i=0; i<children.length; i++) {
+            children[i].style.opacity = '1';
+            children[i].style.transform = 'translateY(0)';
+          }
+        }
+      }
+    });
+
+    // Manually trigger for elements that might be missed
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.fade-up, .scale-in, .stagger').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight-100) {
+          el.classList.add('visible');
+        }
+      });
+    });
+  })();
+</script>
+<!-- Smooth scroll for anchor links -->
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+   
+</script>
+</body>
+    </script>
+    <!-- Smooth scroll for anchor links -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+</body>  
+<!-- MODAL ZOOM MENU (PROFESIONAL) -->
+<div id="menuModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(10px);" onclick="closeMenuModal()">
+  <span style="position: absolute; top: 20px; right: 30px; color: white; font-size: 36px; cursor: pointer; z-index: 10000; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border-radius: 50%; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'" onclick="closeMenuModal()">&times;</span>
+  
+  <div style="position: relative; max-width: 90%; max-height: 90%;">
+    <img id="menuImage" src="" style="width: 100%; height: auto; max-height: 85vh; object-fit: contain; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);" onclick="event.stopPropagation()">
+    
+    <!-- Tombol Navigasi -->
+    <button onclick="prevMenuImage(); event.stopPropagation()" style="position: absolute; left: -60px; top: 50%; transform: translateY(-50%); background: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.2s; display: flex; align-items: center; justify-content: center;" onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='white'">❮</button>
+    
+    <button onclick="nextMenuImage(); event.stopPropagation()" style="position: absolute; right: -60px; top: 50%; transform: translateY(-50%); background: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.2s; display: flex; align-items: center; justify-content: center;" onmouseover="this.style.background='#f0f0f0'" onmouseout="this.style.background='white'">❯</button>
+    
+    <!-- Counter & Download Button -->
+    <div style="position: absolute; bottom: -50px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 20px;">
+      <p id="menuCounter" style="color: white; font-size: 1rem; margin: 0; background: rgba(0,0,0,0.5); padding: 6px 20px; border-radius: 40px; backdrop-filter: blur(5px);">1 / 3</p>
+      <a id="downloadMenuBtn" href="#" download style="color: white; background: var(--accent); padding: 6px 20px; border-radius: 40px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 6px;" onclick="event.stopPropagation()">
+        <i class="fas fa-download"></i> Simpan
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // GANTI DENGAN GAMBAR MENU LO
+  const menuImages = [
+    './assets/images/baksoaci.jpg',
+    './assets/images/indomi.jpg',
+    './assets/images/mixplatter.jpg',
+    '/assets/images/menu.jpg' ,
+    '/assets/images/menu2.jpg'
+     
+  ];
+  
+  let currentMenuIndex = 0;
+  
+  function openMenuModal(index = 0) {
+    currentMenuIndex = index;
+    document.getElementById('menuModal').style.display = 'flex';
+    updateMenuImage();
+    document.body.style.overflow = 'hidden'; // Mencegah scroll di belakang
+  }
+  
+  function closeMenuModal() {
+    document.getElementById('menuModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+  }
+  
+  function updateMenuImage() {
+    const img = document.getElementById('menuImage');
+    const counter = document.getElementById('menuCounter');
+    const downloadBtn = document.getElementById('downloadMenuBtn');
+    
+    img.src = menuImages[currentMenuIndex];
+    counter.innerText = (currentMenuIndex + 1) + ' / ' + menuImages.length;
+    downloadBtn.href = menuImages[currentMenuIndex];
+    
+    // Extract filename untuk download
+    const fileName = menuImages[currentMenuIndex].split('/').pop();
+    downloadBtn.download = fileName;
+  }
+  
+  function nextMenuImage() {
+    currentMenuIndex = (currentMenuIndex + 1) % menuImages.length;
+    updateMenuImage();
+  }
+  
+  function prevMenuImage() {
+    currentMenuIndex = (currentMenuIndex - 1 + menuImages.length) % menuImages.length;
+    updateMenuImage();
+  }
+  
+  // Keyboard Navigation (PROFESIONAL!)
+  document.addEventListener('keydown', function(e) {
+    const modal = document.getElementById('menuModal');
+    if (modal.style.display === 'flex') {
+      if (e.key === 'ArrowLeft') {
+        prevMenuImage();
+      } else if (e.key === 'ArrowRight') {
+        nextMenuImage();
+      } else if (e.key === 'Escape') {
+        closeMenuModal();
+      }
+    }
+  });
+</script>
+</html>
